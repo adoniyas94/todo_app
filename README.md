@@ -1,17 +1,35 @@
-# to_do_app
+# TO DO App
 
-A new Flutter project.
+A task manager built with **Flutter** and **Firebase**. Tasks are saved in the cloud for each user.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Sign Up, Log In and password reset (Firebase Authentication)
+- Add, tick and delete tasks, saved per user (Cloud Firestore)
+- Task categories, progress bar and All / Active / Completed filters
+- Profile screen with Sign Out
 
-A few resources to get you started if this is your first Flutter project:
+## Setup
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+The Firebase config files are not in this repository, so connect your own Firebase project:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+1. Clone the project and run `flutter pub get`
+2. Create a project at [console.firebase.google.com](https://console.firebase.google.com)
+3. Run `flutterfire configure`
+4. Enable **Email/Password** in Authentication
+5. Create a Firestore database with these rules:
+   ```
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /users/{userId}/tasks/{taskId} {
+         allow read, write: if request.auth != null && request.auth.uid == userId;
+       }
+     }
+   }
+   ```
+6. Run `flutter run` (Android 7.0 or higher)
+
+## Author
+
+Adoniyas Mita
